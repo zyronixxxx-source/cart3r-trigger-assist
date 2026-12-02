@@ -20,7 +20,7 @@ public final class TriggerAssistClient implements ClientModInitializer {
     private static final KeyMapping F4_TOGGLE = KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                     "key.cart3r_trigger_assist.toggle_f4",
-                    InputConstants.Type.KEYBOARD,
+                    InputConstants.Type.KEYSYM,
                     GLFW.GLFW_KEY_F4,
                     CATEGORY));
 
@@ -28,7 +28,7 @@ public final class TriggerAssistClient implements ClientModInitializer {
     private static final KeyMapping TOUCH_G = KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                     "key.cart3r_trigger_assist.touch_g",
-                    InputConstants.Type.KEYBOARD,
+                    InputConstants.Type.KEYSYM,
                     GLFW.GLFW_KEY_G,
                     CATEGORY));
 
@@ -46,7 +46,7 @@ public final class TriggerAssistClient implements ClientModInitializer {
             }
 
             if (!enabled || client.player == null || client.level == null
-                    || client.gameMode == null || client.screen != null
+                    || client.gameMode == null || client.gui.screen() != null
                     || client.isPaused()) {
                 return;
             }
@@ -82,9 +82,8 @@ public final class TriggerAssistClient implements ClientModInitializer {
     private static void toggle(Minecraft client) {
         enabled = !enabled;
         if (client.player != null) {
-            client.player.displayClientMessage(
-                    Component.literal("CART3R Trigger Assist: " + (enabled ? "ON" : "OFF")),
-                    true);
+            client.player.sendOverlayMessage(
+                    Component.literal("CART3R Trigger Assist: " + (enabled ? "ON" : "OFF")));
         }
     }
 
