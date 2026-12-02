@@ -1,5 +1,10 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'fabric-loom' version "${loom_version}"
+}
+
+loom {
+    noIntermediateMappings()
+    getProductionNamespace().set('official')
 }
 
 version = project.mod_version
@@ -11,6 +16,7 @@ base {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.layered { mappings file('mappings/mappings.tiny') }
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
@@ -26,7 +32,6 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
-    withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
